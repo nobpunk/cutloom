@@ -1,0 +1,39 @@
+{
+  "name": "cutloom",
+  "version": "0.1.0",
+  "description": "Local-first montage editor with visual shot selection and Remotion",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "private": true,
+  "dependencies": {
+    "@fontsource-variable/manrope": "5.3.2",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "@remotion/bundler": "4.0.549",
+    "@remotion/cli": "4.0.549",
+    "@remotion/player": "4.0.549",
+    "@remotion/renderer": "4.0.549",
+    "esbuild": "0.28.1",
+    "express": "5.3.0",
+    "lucide-react": "1.91.0",
+    "multer": "2.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "prettier": "3.8.1"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "upgrade": "remotion upgrade",
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "studio": "remotion studio src/index.jsx",
+    "check": "prettier --check \"src/**/*.{jsx,tsx,mjs,css}\" \"test/*.mjs\" server.mjs build.mjs && npm test && npm run build"
+  },
+  "allowScripts": {
+    "esbuild": false
+  }
+}
